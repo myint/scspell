@@ -70,7 +70,7 @@ def get_data_dir(prog_name):
     """Retrieves a platform-appropriate data directory for the specified
     program."""
     if sys.platform == 'win32':
-        parent_dir = os.getenv('APPDATA')
+        parent_dir = os.getenv('APPDATA') or os.path.expanduser('~')
         prog_dir = prog_name
     else:
         parent_dir = os.path.expanduser('~')
